@@ -18,7 +18,6 @@ own repository, once all twelve modules are done.
 | `docs/build-to-teach.md` | The Build-to-Teach playbook — the prompt sequence this repository's `modules/` content was generated from |
 | `docs/templates/brief.md` | A worked example brief from a prior course, kept as the format precedent for brief authoring |
 | `docs/templates/write-up-template.md` | The master write-up template. Every stage's `write-up-template.md` is this file with only its fill-ins replaced — the rest is identical in every stage |
-| `.claude/commands/trainee-task-planner.md` | The `/trainee-task-planner` command: turns one stage's `brief.md` into its `tasks.md` |
 | `modules/` | The twelve module stages — see `modules/README.md` for the cycle a developer follows inside them |
 
 ## The 12 stages
@@ -44,76 +43,15 @@ content library) and the shared review rubric.
 
 ## How to use this repository
 
-This repository has two distinct audiences, and they do different things:
+Go through `modules/README.md`, then a stage's `brief.md` and `tasks.md`, in stage order. Build that
+stage's lab yourself, using `tasks.md` as a checklist while you work. Validating a module is doing it:
+you check your own build against the brief's Acceptance criteria and the tasks' Verify section by
+actually running whatever each clause says to check — the stress test, the build, the SQL log, whatever
+it is. That's the validation; nothing else needs to happen for a module to be done.
 
-- **A developer going through a module** reads `modules/README.md`, then that stage's `brief.md` and
-  `tasks.md`. They build the stage's lab themselves, use `tasks.md` as a checklist while they work, and
-  validate their own build against the brief's Acceptance criteria and the tasks' Verify section — by
-  running the stress test, running the build, reading the SQL log, whatever the clause actually says to
-  check. Nobody hands them a passing grade; they confirm it themselves as they go. **A developer never
-  runs `/trainee-task-planner` or anything below this point** — `tasks.md` is already sitting in their
-  module folder, generated ahead of time.
-- **The ECL/Managers who build and maintain the curriculum content** are the only ones who touch
-  `docs/build-to-teach.md`, write or edit a `brief.md`, or run `/trainee-task-planner`. Everything in the
-  rest of this README (the next two sections) is written for them.
-
-## Creating learning material (the Build-to-Teach playbook)
-
-This section is for the ECL/Managers authoring or updating the curriculum — not for a developer working
-through a module (that's `modules/README.md`). All of `modules/` was generated this way, from
-`docs/build-to-teach.md`. To add a stage, regenerate one, or raise the bar on an existing one, follow the
-same playbook rather than hand-editing `tasks.md`:
-
-1. **Source check (mandatory, before writing anything).** Read the source curriculum and the
-   solution-design doc and check them against the playbook's table — stage breakdown, objective, scope
-   and key concepts, time budget, stack constraints, labs, deliverable, open questions, instructor
-   dependence. Anything missing, thin, or ambiguous gets raised, never invented. This repository's own
-   source docs already carry everything needed for all twelve stages, including the open design points
-   (e.g. the Module 5 concurrency fix, the Module 10 repository-layout and error-code questions) — those
-   stay open in the brief rather than being resolved.
-2. **Generate `brief.md` + `write-up-template.md` for a stage (playbook Prompt 1).** One folder per
-   stage, each with: an objective, a scope table (subjects, key concepts, a research question per
-   subject — no invented per-topic time split beyond what the source gives), a stack-constraints table,
-   one lab table per lab (steps + an Acceptance row, drawn from the curriculum's own "Hands-on lab" and
-   "Done when" sections, rewritten in third person), a deliverable checklist (artifacts only — no
-   restated acceptance criteria), and a "Still open / ask yourself" table for anything the curriculum
-   deliberately leaves for the developer to decide. No code, no solutions, no quiz questions, no answer
-   key. `write-up-template.md` is `docs/templates/write-up-template.md` with only its fill-ins replaced.
-3. **`/trainee-task-planner` is already in this repo (playbook Prompt 2).** Nothing to set up — it's
-   reusable across any Build-to-Teach course.
-4. **Generate `tasks.md` for a stage (playbook Prompt 3).** Run `/trainee-task-planner
-   modules/<stage-folder>`. It reads the brief and produces a ticket-ready checklist — one research task
-   per scope subject, one build task per lab step, one verify task per Acceptance clause — through an
-   EVALUATE → PLAN → APPLY → VALIDATE cycle, stopping for approval after EVALUATE and PLAN.
-5. **Generate `tasks.md` for every remaining stage (playbook Prompt 4).** Run the full cycle per stage
-   with no pausing, using an already-generated `tasks.md` as the shape precedent so every stage matches
-   (same ID scheme: `R-<subject>`, `B-<lab>.<step>`, `V-<lab>.<clause>`; same section layout). This
-   repository generated Module 1's `tasks.md` first to set that precedent, then ran the remaining eleven
-   stages in parallel, each reading the precedent file plus its own `brief.md`.
-6. **Raise the bar on a stage later (playbook Prompt 6).** Edit `brief.md` first (the curriculum
-   document), then `write-up-template.md` to match, then re-run `/trainee-task-planner re-plan
-   modules/<stage-folder>` as a full rewrite of `tasks.md` — never hand-patch `tasks.md` against a brief
-   that no longer matches it.
-
-## Validating learning material
-
-This is also ECL/Manager territory — checking that the *curriculum content itself* is complete and
-leak-free before it ever reaches a developer. It is a different thing from a developer validating their
-own build against a brief's Acceptance criteria, which happens per stage as described above.
-
-- **Per-stage VALIDATE (built into `/trainee-task-planner`).** Every `tasks.md` is checked against its
-  own `brief.md` before the command finishes: every research question, lab step, and Acceptance clause
-  maps to a task; every traceability-table ID resolves; no setup/diagram/deliverable/write-up tasks
-  crept in; and a dedicated re-read confirms no task leaks an answer — no code, no named API/library
-  that resolves a question the brief left open for the developer.
-- **Spot-check count (playbook Prompt 5).** `grep -c '^\- \[ \]' modules/*/tasks.md` gives a quick task
-  count per stage as a sanity check.
-- **Re-read the riskiest stages by hand.** For any stage whose brief leaves a genuinely open design
-  question (a concurrency model, an ID scheme, an error-code mapping), read its `tasks.md` directly
-  rather than trusting a summary — confirm the open question is restated, not resolved.
-- **Cross-reference check.** `grep -rn "final-assessment\|capstone" modules/` should only ever turn up
-  explanatory mentions that something is out of scope — never a folder, a link, or a task that assumes
-  either exists inside this repository.
+This content was authored following `docs/build-to-teach.md`, the Build-to-Teach playbook — see that file
+for how a stage's `brief.md`, `write-up-template.md`, and `tasks.md` come to exist, and for how to add,
+regenerate, or raise the bar on a stage.
 
 ## Ground rules
 
