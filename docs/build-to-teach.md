@@ -230,61 +230,52 @@ Go through its EVALUATE/PLAN/APPLY/VALIDATE gates as a full rewrite of `tasks.md
 ## Prompt 7 — Generate the repository's root README
 
 Run once per course, after every stage's `brief.md` / `write-up-template.md` / `tasks.md` exists under
-`modules/`. This README is the one place that states — explicitly, not implicitly — that this repository
-has two different audiences who are not supposed to do the same things.
+`modules/`. This README is written entirely from the developer's point of view. It never names the
+internal command that generates `tasks.md`, and never names whoever authors or maintains the curriculum
+content — that process stays fully documented in `docs/build-to-teach.md` itself (this playbook), which
+the README points to rather than duplicates. A developer reading this README has no reason to know an
+authoring tool or an authoring role exists; naming either is noise to them, not useful context.
 
 **Placeholders:** `<COURSE_NAME>`, `<PRACTICE_PROJECT_NAME>`, `<SOURCE_DOC_PATH>`,
 `<SOLUTION_DESIGN_DOC_PATH>` (omit if the course has none), `<FRAMEWORK_DOC_PATH>` (this playbook's own
-path in the repo), `<PLANNER_COMMAND_NAME>` (e.g. `/trainee-task-planner`), `<CURRICULUM_AUTHOR_ROLE>`
-(whoever authors and maintains the content — "the ECL/Managers," "the trainers," "the content team," in
-this org's own words), `<OUT_OF_SCOPE_NOTE>` (optional — anything explicitly excluded from this repo,
-like a capstone or final assessment handed over elsewhere)
+path in the repo), `<OUT_OF_SCOPE_NOTE>` (optional — anything explicitly excluded from this repo, like a
+capstone or final assessment handed over elsewhere)
 
 ```
-Write the root README.md for this repository. It has two distinct audiences and the README must say so
-explicitly, because conflating them is the most common mistake:
-
-- A developer going through a module reads modules/README.md, then that stage's brief.md and tasks.md.
-  They build the stage's lab themselves and validate their own work against the brief's Acceptance
-  criteria and the tasks' Verify section, by actually running whatever each clause says to check —
-  nobody hands them a passing grade. A developer never runs <PLANNER_COMMAND_NAME> and never follows the
-  "Creating learning material" / "Validating learning material" sections below — tasks.md is already in
-  their module folder, generated ahead of time.
-- <CURRICULUM_AUTHOR_ROLE> are the only ones who touch <FRAMEWORK_DOC_PATH>, write or edit a brief.md, or
-  run <PLANNER_COMMAND_NAME>. State this as plainly as the point above, in the same section.
+Write the root README.md for this repository, written entirely for a developer going through a module.
+Do not name the internal command that generates tasks.md, and do not name whoever authors or maintains
+the curriculum content — that process lives only in <FRAMEWORK_DOC_PATH>, which this README should point
+to, not reproduce.
 
 Structure the README as:
 1. A short intro: this repo turns <SOURCE_DOC_PATH> into a Build-to-Teach learning lab for
    <PRACTICE_PROJECT_NAME>, organized as stages under modules/, each with a brief (no answers), a
-   generated task checklist, and a write-up template the developer fills in as they build. <OUT_OF_SCOPE_NOTE>
-2. "What's in this repository" — a table of every path that matters: <SOURCE_DOC_PATH>,
+   generated task checklist, and a write-up template the developer fills in as they build.
+   <OUT_OF_SCOPE_NOTE>
+2. "What's in this repository" — a table of every path a developer would actually open: <SOURCE_DOC_PATH>,
    <SOLUTION_DESIGN_DOC_PATH> if one exists, <FRAMEWORK_DOC_PATH>, the template brief/write-up-template
-   precedents, the planner command file, and modules/ itself.
+   precedents, and modules/ itself. Leave out the authoring command's own file — it isn't something a
+   developer touches, so it doesn't belong in a developer's map of the repo.
 3. A table of every stage: stage ID, theme/title, week (if the course has one), and what
    <PRACTICE_PROJECT_NAME> reaches by the end of that stage (a version tag, a feature list — whatever the
    course's own increments are called).
-4. "How to use this repository" — the two-audience split above, verbatim in spirit.
-5. "Creating learning material (the Build-to-Teach playbook)" — headed with an explicit "this section is
-   for <CURRICULUM_AUTHOR_ROLE>, not a developer working through a module" line, then the playbook steps
-   from <FRAMEWORK_DOC_PATH> (the mandatory source check, Prompt 1, Prompt 2, Prompt 3, Prompt 4, Prompt
-   6) rewritten as what actually happened in this repository — name the real stage count, the real file
-   paths, and whether one stage was generated first as the shape precedent before the rest ran in
-   parallel. State a process or a number only after confirming it against this repository's own history —
-   never describe a generation process this repository didn't actually use.
-6. "Validating learning material" — also headed as <CURRICULUM_AUTHOR_ROLE>'s territory, explicitly
-   distinguished from a developer's own per-stage self-validation described in section 4. List: the
-   VALIDATE step built into <PLANNER_COMMAND_NAME>, the grep spot-check from this playbook's Prompt 5, and
-   a reminder to re-read any stage with a genuinely open design question by hand rather than trusting a
-   summary.
-7. "Ground rules" — a short bullet list: no finished solutions anywhere beyond what the source curriculum
+4. "How to use this repository" — one short section, not split by audience: go through modules/README.md,
+   then a stage's brief.md and tasks.md, in stage order; build that stage's lab yourself, using tasks.md
+   as a checklist while you work. State plainly that validating a module IS doing it — checking your own
+   build against the brief's Acceptance criteria and the tasks' Verify section by actually running
+   whatever each clause says to check (a stress test, a build, a log, whatever it is). Nothing else needs
+   to happen for a module to count as done. Close with one sentence noting that this content was authored
+   following <FRAMEWORK_DOC_PATH> — say only that the process exists and where it lives, not what it
+   involves.
+5. "Ground rules" — a short bullet list: no finished solutions anywhere beyond what the source curriculum
    itself already names, no answer key or quiz bank reproduced, self-paced (no step assumes a live
    instructor — see the Delivery assumption section above), open design questions stay open across
    brief/tasks/write-up rather than being resolved for the developer, and any documentation heuristic
    lives once in modules/README.md, never as a per-brief reading list.
 
 Verify every factual claim against the actual repository before writing it — the stage count, the file
-paths, which stage was generated first versus in parallel, whatever this repo's own tooling setup looks
-like. Never state a process, a path, or a number you haven't confirmed on disk.
+paths, what modules/README.md actually says about the cycle. Never state a process, a path, or a number
+you haven't confirmed on disk.
 ```
 
 ---
