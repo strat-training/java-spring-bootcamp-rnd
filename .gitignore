@@ -1,0 +1,8 @@
+graphify-out
+/knowledge
+.mcp.json
+/mock-data
+/capstone
+.claude/commands/graphify-out
+.claude/
+.DS_Store
