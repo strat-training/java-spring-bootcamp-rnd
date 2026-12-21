@@ -50,8 +50,9 @@ learning lab only, scoped to those twelve modules. The curriculum's Final Assess
 project both come after Module 12 — both stay out of scope here; the capstone is handed over separately,
 in its own repository.
 
-`tasks.md` (the ticket-ready checklist bridging `brief.md` and `write-up-template.md`) is generated per
-module with `/trainee-task-planner <module-folder>`.
+`tasks.md` (the ticket-ready checklist bridging `brief.md` and `write-up-template.md`) is generated ahead
+of time by the ECL/Managers who maintain this curriculum, using `/trainee-task-planner`. It's already in
+each module folder — a developer works through it, they don't generate it.
 
 ## One project, twelve stages
 

@@ -44,15 +44,25 @@ content library) and the shared review rubric.
 
 ## How to use this repository
 
-- **Going through a module as a developer?** Start at `modules/README.md`, then open a stage's
-  `brief.md` and `tasks.md`.
-- **Creating or changing the learning material itself?** That's this README, below — it follows
-  `docs/build-to-teach.md`.
+This repository has two distinct audiences, and they do different things:
+
+- **A developer going through a module** reads `modules/README.md`, then that stage's `brief.md` and
+  `tasks.md`. They build the stage's lab themselves, use `tasks.md` as a checklist while they work, and
+  validate their own build against the brief's Acceptance criteria and the tasks' Verify section — by
+  running the stress test, running the build, reading the SQL log, whatever the clause actually says to
+  check. Nobody hands them a passing grade; they confirm it themselves as they go. **A developer never
+  runs `/trainee-task-planner` or anything below this point** — `tasks.md` is already sitting in their
+  module folder, generated ahead of time.
+- **The ECL/Managers who build and maintain the curriculum content** are the only ones who touch
+  `docs/build-to-teach.md`, write or edit a `brief.md`, or run `/trainee-task-planner`. Everything in the
+  rest of this README (the next two sections) is written for them.
 
 ## Creating learning material (the Build-to-Teach playbook)
 
-All of `modules/` was generated from `docs/build-to-teach.md`. To add a stage, regenerate one, or raise
-the bar on an existing one, follow the same playbook rather than hand-editing `tasks.md`:
+This section is for the ECL/Managers authoring or updating the curriculum — not for a developer working
+through a module (that's `modules/README.md`). All of `modules/` was generated this way, from
+`docs/build-to-teach.md`. To add a stage, regenerate one, or raise the bar on an existing one, follow the
+same playbook rather than hand-editing `tasks.md`:
 
 1. **Source check (mandatory, before writing anything).** Read the source curriculum and the
    solution-design doc and check them against the playbook's table — stage breakdown, objective, scope
@@ -86,6 +96,10 @@ the bar on an existing one, follow the same playbook rather than hand-editing `t
    that no longer matches it.
 
 ## Validating learning material
+
+This is also ECL/Manager territory — checking that the *curriculum content itself* is complete and
+leak-free before it ever reaches a developer. It is a different thing from a developer validating their
+own build against a brief's Acceptance criteria, which happens per stage as described above.
 
 - **Per-stage VALIDATE (built into `/trainee-task-planner`).** Every `tasks.md` is checked against its
   own `brief.md` before the command finishes: every research question, lab step, and Acceptance clause
